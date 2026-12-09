@@ -12,7 +12,7 @@ By Nelson Gaitan. One folder per module, filled in as the course goes.
 |---|---|---|---|---|
 | 1 | **Strategic Discovery Map** (groundwork) | M1 | ✅ | `01-product-thinking/strategic-map.md` |
 | 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ✅ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ✅ | `02-discovery/ai-synthesis.md` |
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
