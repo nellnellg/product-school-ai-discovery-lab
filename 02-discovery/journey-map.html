@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight Future-State Journey Map</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --line:#dcdcdc; --accent:#2b5ce6; --soft:#f4f6fd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 28px 64px; }
+  .tag { display:inline-block; font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:8px 12px; border-radius:4px; }
+  h1 { font-size: 40px; line-height:1.1; margin: 18px 0 10px; letter-spacing:-.02em; }
+  .lede { font-size:18px; color:var(--muted); max-width: 760px; margin:0 0 28px; }
+  .persona { border:1px solid var(--line); border-radius:8px; padding:18px 22px; margin-bottom:36px; display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+  .persona h3 { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  .persona p { margin:0; font-size:15px; }
+  .timeline { position:relative; display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; }
+  .timeline::before { content:""; position:absolute; top:22px; left:12%; right:12%; height:2px; background: linear-gradient(90deg, #c9d3f5, var(--accent)); }
+  .stage { position:relative; }
+  .dot { width:44px; height:44px; border-radius:50%; background:#fff; border:2px solid var(--accent); color:var(--accent); font-weight:700; display:flex; align-items:center; justify-content:center; margin: 0 auto 14px; position:relative; }
+  .stage:last-child .dot { background:var(--accent); color:#fff; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:18px; height: calc(100% - 58px); }
+  .card h2 { font-size:18px; margin:0 0 12px; }
+  .mood { display:inline-block; font-size:13px; background:var(--soft); color:var(--accent); border-radius:999px; padding:4px 10px; margin-bottom:12px; }
+  .row { margin: 0 0 12px; }
+  .row b { display:block; font: 600 11px/1.2 ui-monospace, Menlo, monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .row span { font-size:14px; }
+  .pain { border-top:1px dashed var(--line); padding-top:10px; }
+  .adv { margin-top:40px; }
+  .adv h2 { font-size:22px; margin:0 0 14px; }
+  .adv ol { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; padding:0; margin:0; list-style:none; counter-reset:a; }
+  .adv li { counter-increment:a; border-left:3px solid var(--accent); padding:4px 0 4px 14px; font-size:15px; }
+  .adv li strong { display:block; margin-bottom:4px; }
+  .note { margin-top:36px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width: 860px) {
+    .timeline, .persona, .adv ol { grid-template-columns: 1fr; }
+    .timeline::before { display:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">StreamLine Spotlight · Module 2</span>
+  <h1>Future-state journey: The Overwhelmed Browser</h1>
+  <p class="lede">How Spotlight replaces 20 minutes of scrolling, and giving up, with a trusted pick that fits her mood.</p>
+
+  <section class="persona">
+    <div><h3>Role</h3><p>A regular viewer who wants something good tonight but freezes in front of a huge, noisy catalog.</p></div>
+    <div><h3>Goal</h3><p>To be told, quickly and confidently, what's worth watching for her mood right now.</p></div>
+    <div><h3>Today's workaround</h3><p>Scrolls, gives up, then rewatches comfort shows, opens YouTube or asks friends.</p></div>
+  </section>
+
+  <section class="timeline">
+    <div class="stage">
+      <div class="dot">1</div>
+      <div class="card">
+        <h2>Arrive: Tonight's Spotlight</h2>
+        <span class="mood">Unsure → curious</span>
+        <div class="row"><b>Action → Benefit</b><span>Opens app → sees three hand picked films, not endless rows.</span></div>
+        <div class="row"><b>Internal state</b><span>Tired and unsure, then curious because the choice feels small.</span></div>
+        <div class="row pain"><b>Pain addressed</b><span>20 minutes of scrolling and choice anxiety (Priya, focus group).</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="dot">2</div>
+      <div class="card">
+        <h2>Choose by mood</h2>
+        <span class="mood">Hesitant → relieved</span>
+        <div class="row"><b>Action → Benefit</b><span>Taps "Quiet Sunday" → gets picks that fit her mood.</span></div>
+        <div class="row"><b>Internal state</b><span>Relieved, because the app finally speaks her language.</span></div>
+        <div class="row pain"><b>Pain addressed</b><span>No mood browsing; search fails on descriptions (Beth, BUG-1080).</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="dot">3</div>
+      <div class="card">
+        <h2>Trust the pick</h2>
+        <span class="mood">Skeptical → confident</span>
+        <div class="row"><b>Action → Benefit</b><span>Reads a short curator note → knows why it's worth her evening.</span></div>
+        <div class="row"><b>Internal state</b><span>Confident, like getting a tip from a trusted friend.</span></div>
+        <div class="row pain"><b>Pain addressed</b><span>Distrust of the algorithm and repetitive picks (Sam, BUG-1091).</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="dot">4</div>
+      <div class="card">
+        <h2>Watch &amp; return</h2>
+        <span class="mood">Satisfied → loyal</span>
+        <div class="row"><b>Action → Benefit</b><span>Presses play within minutes → discovers something new tonight.</span></div>
+        <div class="row"><b>Action → Benefit</b><span>Saves next pick → it's still there on any device later.</span></div>
+        <div class="row pain"><b>Pain addressed</b><span>Rewatching comfort shows (Aisha); lost saves (BUG-1058).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="adv">
+    <h2>Advantages over the manual workaround</h2>
+    <ol>
+      <li><strong>Seconds, not 20 minutes</strong>Three trusted picks replace endless scrolling and giving up.</li>
+      <li><strong>Inside the app, not outside</strong>No need to ask friends, a book club or YouTube.</li>
+      <li><strong>Picks she can trust</strong>Human curators explain each film, unlike a repetitive algorithm.</li>
+    </ol>
+  </section>
+
+  <p class="note">Dependency: stage 4 relies on fixing My List sync across devices (BUG-1058). A great pick doesn't help if it disappears.</p>
+</main>
+</body>
+</html>
