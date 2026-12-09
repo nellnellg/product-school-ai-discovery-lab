@@ -27,6 +27,10 @@ StreamLine Spotlight is a premium, curated cinema space inside StreamLine for fi
 
 ___
 
+## Live work
+
+- [Spotlight future-state journey map](https://nellnellg.github.io/product-school-ai-discovery-lab/02-discovery/journey-map.html) (Module 2)
+
 ## How to submit
 
 - In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights in the builder and download your presentation as an HTML file, which you commit to this repo.
