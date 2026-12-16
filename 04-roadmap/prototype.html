@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Mood Picks prototype</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --ink:#f2f3f5; --muted:#9aa1ad; --accent:#5b8cff; --warn:#ffb454; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.4; }
+  .app { max-width:1100px; margin:0 auto; padding:20px 24px 60px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+  .logo { font-weight:800; font-size:22px; letter-spacing:-.02em; }
+  .logo span { color:var(--accent); }
+  .proto { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:4px 10px; border-radius:999px; }
+  h2 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 16px; font-size:15px; }
+  .spot { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:32px; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; }
+  .chip { font:inherit; font-size:15px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:999px; padding:10px 18px; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .picks { margin-top:22px; }
+  .pickhead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .link { background:none; border:none; color:var(--accent); font:inherit; cursor:pointer; padding:0; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:#11141a; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .poster { aspect-ratio:16/9; }
+  .cardbody { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .cardbody h3 { margin:0; font-size:17px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .play { margin-top:auto; font:inherit; font-weight:600; background:#fff; color:#111; border:none; border-radius:8px; padding:10px; cursor:pointer; }
+  .play:hover { background:#dfe6ff; }
+  .rows h3 { font-size:17px; margin:0 0 12px; color:var(--muted); font-weight:600; }
+  .row { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:26px; }
+  .tile { aspect-ratio:2/3; border-radius:6px; background:#1d212a; }
+  .now { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px; display:grid; grid-template-columns:320px 1fr; gap:28px; align-items:center; }
+  .now .poster { border-radius:10px; aspect-ratio:2/3; }
+  .status { display:inline-flex; align-items:center; gap:8px; font-size:14px; color:#7dffa8; margin-bottom:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#7dffa8; }
+  .now h2 { font-size:32px; }
+  .from { color:var(--muted); margin:6px 0 18px; }
+  .timer { display:inline-block; font-size:14px; background:#11141a; border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin-bottom:20px; }
+  .btn { font:inherit; font-weight:600; background:var(--accent); color:#fff; border:none; border-radius:8px; padding:12px 18px; cursor:pointer; }
+  .error { background:#2a1f10; border:1px solid var(--warn); color:var(--ink); border-radius:12px; padding:24px; }
+  .error strong { color:var(--warn); }
+  details { margin-top:40px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:13px; }
+  details ul { list-style:none; padding:0; margin:10px 0 0; font-family:ui-monospace,Menlo,monospace; }
+  details li { padding:3px 0; }
+  @media (max-width:760px) { .cards, .now { grid-template-columns:1fr; } .row { grid-template-columns:repeat(3,1fr); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const { useState } = React;
+
+// Curated picks only. Every title here is fictional mock data.
+const MOODS = [
+  { id: "quiet", label: "Quiet night", heading: "3 picks for a quiet night", titles: [
+    { t: "The Lantern Keeper", y: 2019, r: "1h 48m", g: ["#3b4a6b", "#1b2233"] },
+    { t: "Rue des Tilleuls", y: 2016, r: "1h 52m", g: ["#6b5a3b", "#2a2218"] },
+    { t: "Low Tide Letters", y: 2021, r: "1h 39m", g: ["#3b6b66", "#16302d"] } ] },
+  { id: "laugh", label: "Make me laugh", heading: "3 picks to make you laugh", titles: [
+    { t: "Two Left Feet", y: 2018, r: "1h 34m", g: ["#b5743a", "#4a2c12"] },
+    { t: "The Planner's Planner", y: 2022, r: "1h 41m", g: ["#b53a6a", "#4a1229"] },
+    { t: "Dog Days in Duluth", y: 2015, r: "1h 29m", g: ["#a8b53a", "#3d4212"] } ] },
+  { id: "edge", label: "Edge of my seat", heading: "3 picks to keep you on edge", titles: [
+    { t: "Signal Lost", y: 2020, r: "1h 57m", g: ["#3a3f4a", "#111318"] },
+    { t: "The Ninth Floor", y: 2017, r: "2h 03m", g: ["#6b2b2b", "#220d0d"], fails: true },
+    { t: "Riptide Hours", y: 2023, r: "1h 46m", g: ["#2b4f6b", "#0d1a22"] } ] },
+  { id: "good", label: "Feel good", heading: "3 picks to feel good", titles: [
+    { t: "Sunday Pancakes", y: 2019, r: "1h 36m", g: ["#e0b34a", "#5a4210"] },
+    { t: "The Long Way to Lisbon", y: 2021, r: "1h 50m", g: ["#4ab3e0", "#103f5a"] },
+    { t: "Kite Season", y: 2023, r: "1h 43m", g: ["#7ae04a", "#245a10"] } ] },
+  { id: "new", label: "Something new", heading: "3 picks for something new", titles: [
+    { t: "Paper Moons", y: 2024, r: "1h 31m", g: ["#8a4ae0", "#2c105a"] },
+    { t: "The Quiet Engine", y: 2024, r: "1h 55m", g: ["#4a5ee0", "#10185a"] },
+    { t: "Salt and Static", y: 2024, r: "1h 38m", g: ["#e04a8a", "#5a1030"] } ] },
+  // Only 2 curated titles, so this mood is hidden (requirement 6).
+  { id: "late", label: "Late night", heading: "", titles: [
+    { t: "Night Bus", y: 2020, r: "1h 27m", g: ["#222", "#000"] },
+    { t: "Neon Laundromat", y: 2022, r: "1h 33m", g: ["#222", "#000"] } ] },
+];
+const VISIBLE = MOODS.filter(m => m.titles.length >= 3);
+const bg = g => ({ background: `linear-gradient(135deg, ${g[0]}, ${g[1]})` });
+
+function App() {
+  const [startedAt] = useState(() => Date.now());
+  const [mood, setMood] = useState(null);
+  const [playing, setPlaying] = useState(null);
+  const [failed, setFailed] = useState(null);
+  const [log, setLog] = useState([{ e: "session_start", at: 0 }]);
+
+  const track = (e, detail) => setLog(l => [...l, { e, detail, at: Math.round((Date.now() - startedAt) / 1000) }]);
+  const current = MOODS.find(m => m.id === mood);
+
+  function pickMood(id) {
+    if (id === mood) { setMood(null); return; }
+    setMood(id); setFailed(null);
+    track("mood_selected", MOODS.find(m => m.id === id).label);
+  }
+  function play(title) {
+    if (title.fails) { setFailed(title); track("playback_failed", title.t); return; }
+    const secs = Math.round((Date.now() - startedAt) / 1000);
+    setPlaying({ ...title, secs, moodLabel: current.label, moodId: current.id });
+    track("title_played", `${title.t} (${current.label})`);
+  }
+
+  if (playing) {
+    return (
+      <div className="app">
+        <Header />
+        <section className="now" aria-live="polite">
+          <div className="poster" style={bg(playing.g)} role="img" aria-label={`Poster for ${playing.t}`} />
+          <div>
+            <div className="status"><span className="dot" />Now playing</div>
+            <h2>{playing.t}</h2>
+            <p className="from">From your {playing.moodLabel} picks · {playing.y} · {playing.r}</p>
+            <div className="timer">Time from opening the app to play: {playing.secs}s</div>
+            <div><button className="btn" type="button" onClick={() => { setPlaying(null); setMood(playing.moodId); }}>Back to picks</button></div>
+          </div>
+        </section>
+        <EventLog log={log} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <Header />
+      <section className="spot" aria-labelledby="spot-h">
+        <h2 id="spot-h">Spotlight</h2>
+        <p className="sub">How do you feel tonight? Pick a mood for 3 hand-picked titles.</p>
+        <div className="chips" role="group" aria-label="Moods">
+          {VISIBLE.map(m => (
+            <button key={m.id} type="button" className="chip" aria-pressed={mood === m.id} onClick={() => pickMood(m.id)}>{m.label}</button>
+          ))}
+        </div>
+
+        {current && (
+          <div className="picks">
+            <div className="pickhead">
+              <h3 style={{ margin: 0, fontSize: 18 }}>{current.heading}</h3>
+              <button className="link" type="button" onClick={() => setMood(null)}>All moods</button>
+            </div>
+            {failed && (
+              <div className="error" role="alert" style={{ marginBottom: 16 }}>
+                <strong>"{failed.t}" isn't playing right now.</strong> Try one of your other picks below.
+              </div>
+            )}
+            <div className="cards">
+              {current.titles.slice(0, 3).map(t => (
+                <article className="card" key={t.t}>
+                  <div className="poster" style={bg(t.g)} role="img" aria-label={`Poster for ${t.t}`} />
+                  <div className="cardbody">
+                    <h3>{t.t}</h3>
+                    <div className="meta">{t.y} · {t.r}</div>
+                    <button className="play" type="button" onClick={() => play(t)}>▶ Play</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section className="rows" aria-label="Home rows">
+        <h3>Trending now</h3>
+        <div className="row">{Array.from({ length: 6 }).map((_, i) => <div className="tile" key={i} />)}</div>
+        <h3>Because you watched</h3>
+        <div className="row">{Array.from({ length: 6 }).map((_, i) => <div className="tile" key={i} />)}</div>
+      </section>
+      <EventLog log={log} />
+    </div>
+  );
+}
+
+function Header() {
+  return (
+    <header>
+      <div className="logo">Stream<span>Line</span></div>
+      <div className="proto">Prototype · Mood Picks</div>
+    </header>
+  );
+}
+
+function EventLog({ log }) {
+  return (
+    <details>
+      <summary>Event log (for testing)</summary>
+      <ul>{log.map((l, i) => <li key={i}>{l.at}s · {l.e}{l.detail ? ` · ${l.detail}` : ""}</li>)}</ul>
+    </details>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
