@@ -18,7 +18,13 @@
   .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
   .filters button { font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; }
   .filters button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .lanes { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+  .lanes { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+  .cutlist { margin-top:32px; border-top:1px solid var(--line); padding-top:20px; }
+  .cutlist h2 { font-size:20px; margin:0 0 4px; }
+  .cutlist .sub { font-size:14px; color:var(--muted); margin:0 0 14px; }
+  .cutgrid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+  .cutgrid .card { opacity:.75; }
+  .cutgrid .card h4 { text-decoration: line-through; text-decoration-color: var(--cut); }
   .lane { border-radius:8px; background:#fafafa; padding:14px; }
   .lane h2 { font-size:15px; margin:0 0 4px; display:flex; justify-content:space-between; }
   .lane .sub { font-size:13px; color:var(--muted); margin:0 0 12px; }
@@ -34,11 +40,9 @@
   .card .why { display:none; margin:10px 0 0; font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px; }
   .card.open .why { display:block; }
   .card .ovr { font-size:12px; color:#9a5a12; margin-top:6px; }
-  .lane.cut .card { opacity:.7; }
-  .lane.cut .card h4 { text-decoration: line-through; text-decoration-color: var(--cut); }
   .hidden { display:none; }
   .note { margin-top:28px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
-  @media (max-width: 900px) { .lanes, .anchors { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .lanes, .anchors, .cutgrid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -64,6 +68,12 @@
 
   <section class="lanes" id="lanes"></section>
 
+  <section class="cutlist">
+    <h2>Cut List</h2>
+    <p class="sub">Not building. These don't help Wanderers open the app more often.</p>
+    <div class="cutgrid" id="cut"></div>
+  </section>
+
   <p class="note">Overrides show where research beat the AI's first-pass scores. The Now lane fits the sprint if A11 holds at 3 effort; if not, A1 moves to the top of Next.</p>
 </main>
 <script>
@@ -81,13 +91,15 @@ var features = [
   {id:"A8", name:"Watch Party", v:1, e:5, lane:"Cut", why:"High complexity, and no interview asked for it."}
 ];
 function quad(f){ var hv=f.v>=3, he=f.e>=3; return hv&&!he?"Quick Win":hv&&he?"Major Project":!hv&&!he?"Fill-In":"Time Sinker"; }
-var lanes=[["Now","This sprint","now"],["Next","Following sprint","next"],["Later","When evidence grows","later"],["Cut","Not building","cut"]];
+var lanes=[["Now","3-week sprint","now"],["Next","Following 1 to 2 sprints","next"],["Later","Backlog","later"],["Cut","","cut"]];
 var root=document.getElementById("lanes");
 lanes.forEach(function(l){
   var items=features.filter(function(f){return f.lane===l[0];});
-  var sec=document.createElement("div"); sec.className="lane "+l[2];
+  var isCut=l[0]==="Cut"; var sec;
+  if(isCut){ sec=document.getElementById("cut"); } else {
+  sec=document.createElement("div"); sec.className="lane "+l[2];
   var h=document.createElement("h2"); h.textContent=l[0]; var c=document.createElement("span"); c.textContent=items.length; h.appendChild(c); sec.appendChild(h);
-  var s=document.createElement("p"); s.className="sub"; s.textContent=l[1]; sec.appendChild(s);
+  var s=document.createElement("p"); s.className="sub"; s.textContent=l[1]; sec.appendChild(s); }
   items.forEach(function(f){
     var q=quad(f); var d=document.createElement("div"); d.className="card"; d.tabIndex=0; d.dataset.q=q;
     var id=document.createElement("div"); id.className="id"; id.textContent=f.id; d.appendChild(id);
@@ -102,7 +114,7 @@ lanes.forEach(function(l){
     d.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); toggle(); }});
     sec.appendChild(d);
   });
-  root.appendChild(sec);
+  if(!isCut) root.appendChild(sec);
 });
 document.querySelectorAll(".filters button").forEach(function(b){
   b.addEventListener("click",function(){
