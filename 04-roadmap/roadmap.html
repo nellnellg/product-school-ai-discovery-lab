@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight Roadmap</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#5c5c5c; --line:#dcdcdc; --accent:#2b5ce6; --soft:#f4f6fd; --cut:#b5b5b5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+  main { max-width: 1160px; margin: 0 auto; padding: 48px 28px 64px; }
+  .tag { display:inline-block; font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:8px 12px; border-radius:4px; }
+  h1 { font-size: 40px; line-height:1.1; margin: 18px 0 10px; letter-spacing:-.02em; }
+  .lede { font-size:18px; color:var(--muted); max-width: 780px; margin:0 0 24px; }
+  .anchors { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin-bottom:24px; }
+  .anchors h3 { font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .anchors p { margin:0; font-size:14px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .filters button { font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .lanes { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; }
+  .lane { border-radius:8px; background:#fafafa; padding:14px; }
+  .lane h2 { font-size:15px; margin:0 0 4px; display:flex; justify-content:space-between; }
+  .lane .sub { font-size:13px; color:var(--muted); margin:0 0 12px; }
+  .lane.now { background:var(--soft); }
+  .lane.now h2 { color:var(--accent); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px; margin-bottom:10px; cursor:pointer; }
+  .card:hover, .card:focus { border-color:var(--accent); outline:none; }
+  .card .id { font: 600 11px/1 ui-monospace, Menlo, monospace; color:var(--muted); }
+  .card h4 { margin:4px 0 8px; font-size:15px; }
+  .scores { display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:12px; border-radius:999px; padding:2px 8px; background:#f0f0f0; }
+  .pill.q { background:var(--soft); color:var(--accent); }
+  .card .why { display:none; margin:10px 0 0; font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px; }
+  .card.open .why { display:block; }
+  .card .ovr { font-size:12px; color:#9a5a12; margin-top:6px; }
+  .lane.cut .card { opacity:.7; }
+  .lane.cut .card h4 { text-decoration: line-through; text-decoration-color: var(--cut); }
+  .hidden { display:none; }
+  .note { margin-top:28px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width: 900px) { .lanes, .anchors { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">StreamLine Spotlight · Module 4</span>
+  <h1>Now / Next / Later roadmap</h1>
+  <p class="lede">Prioritized for Wanderers, the 41% of viewers who freeze in front of a huge catalog. Click any feature to see why it sits where it does.</p>
+
+  <section class="anchors">
+    <div><h3>Persona</h3><p>Wanderers: regular viewers who can't find something for their mood and leave.</p></div>
+    <div><h3>Primary metric</h3><p>Weekly sessions per Wanderer: 1.1 → 1.3</p></div>
+    <div><h3>Guardrail</h3><p>Power User weekly sessions (4.8) and churn</p></div>
+    <div><h3>Constraints</h3><p>2 engineers + 1 designer, 3-week sprint</p></div>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter by quadrant">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="Quick Win" aria-pressed="false">Quick Wins</button>
+    <button type="button" data-f="Major Project" aria-pressed="false">Major Projects</button>
+    <button type="button" data-f="Fill-In" aria-pressed="false">Fill-Ins</button>
+    <button type="button" data-f="Time Sinker" aria-pressed="false">Time Sinkers</button>
+  </div>
+
+  <section class="lanes" id="lanes"></section>
+
+  <p class="note">Overrides show where research beat the AI's first-pass scores. The Now lane fits the sprint if A11 holds at 3 effort; if not, A1 moves to the top of Next.</p>
+</main>
+<script>
+var features = [
+  {id:"A4", name:"Mood-Based Entry Point", v:5, e:2, lane:"Now", why:"Directly removes the friction Wanderers hit: no way to browse by mood, so they scroll and leave."},
+  {id:"A1", name:"Spotlight Curated Rail", v:4, e:2, lane:"Now", why:"Proven: Spotlight cohorts keep 12 to 15 more points of users at Month 1."},
+  {id:"A11", name:"Fix My List sync and resume", v:5, e:3, lane:"Now", why:"30+ minute sessions fell from 19% to 11%. Saved picks vanish across devices (BUG-1058, 340+ tickets).", ovr:"Override: Value 4 → 5, moved up from Later"},
+  {id:"A6", name:"Spotlight Digest Email", v:5, e:2, lane:"Next", why:"Tom watches both films a competitor emails him weekly: proof an email brings people back.", ovr:"Override: Value 4 → 5"},
+  {id:"A2", name:"“Why You'll Love This” Label", v:3, e:3, lane:"Next", why:"Cuts decision paralysis, but users distrust AI picks; a curator's note would build more trust.", ovr:"Override: Value 4 → 3"},
+  {id:"A5", name:"Personalized Spotlight Queue", v:3, e:4, lane:"Later", why:"Needs taste data Wanderers barely give us at 1.1 sessions a week."},
+  {id:"A3", name:"Hidden Gem Badge", v:2, e:1, lane:"Later", why:"Easy, but Wanderers watch 61% trending; mostly serves Power Users."},
+  {id:"A7", name:"Curator Profiles", v:2, e:3, lane:"Later", why:"Following curators is a power-user habit, not a fix for once-a-week viewers."},
+  {id:"A9", name:"Advanced Filter Engine", v:2, e:3, lane:"Cut", why:"More filters add more choices, the opposite of what overwhelmed viewers need."},
+  {id:"A10", name:"Offline Download", v:1, e:4, lane:"Cut", why:"Sales request with no link to Wanderer friction."},
+  {id:"A8", name:"Watch Party", v:1, e:5, lane:"Cut", why:"High complexity, and no interview asked for it."}
+];
+function quad(f){ var hv=f.v>=3, he=f.e>=3; return hv&&!he?"Quick Win":hv&&he?"Major Project":!hv&&!he?"Fill-In":"Time Sinker"; }
+var lanes=[["Now","This sprint","now"],["Next","Following sprint","next"],["Later","When evidence grows","later"],["Cut","Not building","cut"]];
+var root=document.getElementById("lanes");
+lanes.forEach(function(l){
+  var items=features.filter(function(f){return f.lane===l[0];});
+  var sec=document.createElement("div"); sec.className="lane "+l[2];
+  var h=document.createElement("h2"); h.textContent=l[0]; var c=document.createElement("span"); c.textContent=items.length; h.appendChild(c); sec.appendChild(h);
+  var s=document.createElement("p"); s.className="sub"; s.textContent=l[1]; sec.appendChild(s);
+  items.forEach(function(f){
+    var q=quad(f); var d=document.createElement("div"); d.className="card"; d.tabIndex=0; d.dataset.q=q;
+    var id=document.createElement("div"); id.className="id"; id.textContent=f.id; d.appendChild(id);
+    var t=document.createElement("h4"); t.textContent=f.name; d.appendChild(t);
+    var sc=document.createElement("div"); sc.className="scores";
+    [["Value "+f.v,""],["Effort "+f.e,""],[q,"q"]].forEach(function(p){var e=document.createElement("span"); e.className="pill "+p[1]; e.textContent=p[0]; sc.appendChild(e);});
+    d.appendChild(sc);
+    if(f.ovr){var o=document.createElement("div"); o.className="ovr"; o.textContent=f.ovr; d.appendChild(o);}
+    var w=document.createElement("p"); w.className="why"; w.textContent=f.why; d.appendChild(w);
+    function toggle(){ d.classList.toggle("open"); }
+    d.addEventListener("click",toggle);
+    d.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); toggle(); }});
+    sec.appendChild(d);
+  });
+  root.appendChild(sec);
+});
+document.querySelectorAll(".filters button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    var f=b.dataset.f;
+    document.querySelectorAll(".card").forEach(function(c){ c.classList.toggle("hidden", f!=="all" && c.dataset.q!==f); });
+  });
+});
+</script>
+</body>
+</html>

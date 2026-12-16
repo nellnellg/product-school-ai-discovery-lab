@@ -30,6 +30,7 @@ ___
 ## Live work
 
 - [Spotlight future-state journey map](https://nellnellg.github.io/product-school-ai-discovery-lab/02-discovery/journey-map.html) (Module 2)
+- [Now / Next / Later roadmap](https://nellnellg.github.io/product-school-ai-discovery-lab/04-roadmap/roadmap.html) (Module 4)
 
 ## How to submit
 
